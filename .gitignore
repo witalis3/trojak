@@ -1,0 +1,15 @@
+# Arduino / arduino-cli build outputs
+build/
+*.hex
+*.eep
+*.elf
+*.map
+*.lst
+*.o
+*.d
+
+# Editor / OS noise
+.vscode/
+.DS_Store
+*~
+*.swp
