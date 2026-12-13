@@ -23,6 +23,13 @@ flat Arduino sketch; the primary file is `trojak.ino`.
   (99% flash) and 1663/2048 bytes RAM (81%; the compiler warns about low
   memory). There is essentially no headroom, so every added feature or optional
   flag must free space elsewhere and be re-checked for size.
+- Arduino IDE caveat: it cannot pass `-mrelax`, and the MightyCore version
+  matters. With MightyCore 2.2.2 the default is "LTO disabled" (`32.menu.LTO.Os`
+  is listed first) and the sketch does not fit: 35062 bytes vs a 32256-byte
+  limit. Setting Tools > LTO > "LTO enabled" gives 32150/32256 bytes. MightyCore
+  3.1.0 defaults to LTO enabled (`Os_flto` first) and raises the limit to 32384
+  bytes. With the same sketchbook libraries the LTO build is 32150 bytes in both
+  core versions, while the non-LTO 2.2.2 build is ~2.9 KB larger.
 - Library installs:
   - `arduino-cli lib install Bounce2 FrequencyTimer2 LCDMenuLib@2.1.5`
   - `I2C` (Wayne Truchsess `I2C.h` master library, global `I2c`, not `Wire`)
