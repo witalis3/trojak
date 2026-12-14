@@ -1,5 +1,12 @@
 # Arduino / arduino-cli build outputs
 build/
+
+# Sloeber build outputs and per-workspace settings (canonical copy:
+# tools/sloeber/language.settings.xml)
+Release/
+.settings/
+spec.d
+
 *.hex
 *.eep
 *.elf

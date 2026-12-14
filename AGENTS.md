@@ -7,10 +7,15 @@ flat Arduino sketch; the primary file is `trojak.ino`.
 ## Build / verify
 
 - No Makefile, PlatformIO, CI, lint, or tests. Verification = a successful compile.
+- `./build.sh` wraps the compile: it checks MightyCore, libraries, and the
+  `LCDMenuLib` patch, builds into `build/`, writes `build/trojak.hex` /
+  `build/trojak.eep`, and prints `avr-size`. `--clean` rebuilds from scratch.
+  Uploading is done outside the script with AVRDUDESS (Windows).
 - Target is ATmega32 at 16 MHz. Stock `arduino:avr` has no ATmega32 board;
   install MCUdude MightyCore, and select External 16 MHz. `main.ino` also
   hard-codes `F_CPU 16000000UL`, so keep the clock at 16 MHz.
-- With all dependencies installed, compile from the repo root:
+- With all dependencies installed, or without `build.sh`, compile from the repo
+  root:
 
   ```sh
   arduino-cli compile \
@@ -47,6 +52,24 @@ flat Arduino sketch; the primary file is `trojak.ino`.
   standard pinout) and the local color `TROJAK_DARKGREY` (0x7BEF). Do not
   `#define ILI9341_DARKGREY`: some PDQ_ILI9341 versions declare it as an enum
   constant, and the macro then breaks that declaration.
+
+## Sloeber (view-only, Windows)
+
+Sloeber 4.4.3 is used only for code browsing; never build there (it cannot pass
+`-mrelax`). Sloeber 4.4.3 in `D:\Sloeber443` originally had no MightyCore
+("no platform"); MightyCore 3.1.0 was copied into its
+`arduinoPlugin\packages` and the MCUdude index URL added. The project files are
+committed: `.project` (linked core/variant
+from MightyCore 3.1.0 and the sketchbook libraries), `.cproject` (include paths
+plus `sourceEntries` excluding `build|Release|...` so CDT does not index the
+duplicate copies from `build/`), `.sproject` (board `32`, clock
+`16MHz_external`), and `sloeber.ino.cpp` (generated prototype wrapper; verified
+with `avr-g++ -fsyntax-only`). `.settings/language.settings.xml` is gitignored
+and rewritten by Sloeber; the canonical copy lives in
+`tools/sloeber/language.settings.xml` (literal `avr-g++.exe` path with
+`-mmcu=atmega32`, so CDT finds the avr-gcc headers without a build). Restore
+with `cp tools/sloeber/language.settings.xml .settings/` while Sloeber is
+closed, then rebuild the index. Details: `tools/sloeber/README.md`.
 
 ## Configuration switches
 

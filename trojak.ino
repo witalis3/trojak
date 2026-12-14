@@ -2,6 +2,7 @@
  * written by Witold Buszkiewicz SP3JDZ
  * created 2016-08-22
  * wersja z Atmega32
+ * boards manager: https://mcudude.github.io/MightyCore/package_MCUdude_MightyCore_index.json
  *
  */
 /*
